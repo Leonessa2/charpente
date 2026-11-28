@@ -1557,7 +1557,7 @@ const menuComplet = wikiNav
   </div>
 </div></footer>
 {pNuit && (
-  <script is:inline define:vars={{ BG_JOUR: p.bg, BG_NUIT: pNuit.bg, LIB_AUTRE: libVersAutre, LIB_BASE: libVersBase }}>
+  <script is:inline define:vars={{ BG_JOUR: p.bg, BG_NUIT: pNuit.bg, LIB_AUTRE: nu(libVersAutre), LIB_BASE: nu(libVersBase) }}>
     (function () {
       var b = document.getElementById('bascule-theme');
       if (!b) return;
@@ -1626,7 +1626,7 @@ const menuComplet = wikiNav
   #palette-r a:hover,#palette-r a[aria-selected="true"]{background:var(--surface-2,#33333a);text-decoration:none}
   #palette-r p{padding:14px 12px;margin:0;color:var(--muted,#999);font-size:14px}
 </style>
-<script is:inline define:vars={{ prefixe: localize(lang, ''), rien: t(lang, 'search.none') }}>
+<script is:inline define:vars={{ prefixe: localize(lang, ''), rien: nu(t(lang, 'search.none')) }}>
   (function () {
     var d = document.getElementById('palette');
     if (!d || typeof d.showModal !== 'function') return;   // pas de dialog : le lien vers l'accueil reste

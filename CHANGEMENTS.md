@@ -1,5 +1,19 @@
 # Changements du moteur
 
+## 1.1.0 — 28/11/2026
+
+- **Correctif : marques i18n affichées à l'écran.** `gabarits/Page.astro`
+  passe trois libellés à des scripts par `define:vars` : texte de la bascule
+  clair / sombre (`LIB_AUTRE`, `LIB_BASE`, écrits dans `aria-label` et
+  `title` à chaque bascule) et « aucun résultat » de la loupe de l'en-tête
+  (`rien`). Astro les écrit en JSON : les marqueurs i18n (U+0011..U+0013)
+  y restaient en texte, que `outils/marquer_i18n.mjs` ne retire pas, et le
+  navigateur les affichait (« theme.toDark… » devant le texte). Ils passent
+  désormais par `nu()`.
+- Rien d'autre ne change. Un site qui avait une rustine côté site (script
+  qui nettoie ces deux endroits) peut la retirer en passant à 1.1.0.
+- Serveur & domaines : rien (`envoi/` inchangé).
+
 ## 1.0.0 — 27/11/2026
 
 - **Le moteur a son propre dépôt** : `Leonessa2/charpente` (public). Il

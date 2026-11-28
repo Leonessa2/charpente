@@ -1,6 +1,6 @@
 # Moteur commun des sites statiques
 
-Version : voir `VERSION` (1.0.0). Historique : `CHANGEMENTS.md`.
+Version : voir `VERSION` (1.1.0). Historique : `CHANGEMENTS.md`.
 Dépôt : `Leonessa2/charpente` (public). Il est pris par chaque site à une
 version **figée par son commit** (voir « Comment un site prend le moteur »).
 Règles : `RESEAU.md`, section « Le moteur commun des sites ».
@@ -12,7 +12,7 @@ fait échouer la construction si un nom, un domaine, un Sheet ou une couleur
 de n'importe quel site apparaît ici, ou si le moteur importe un fichier
 hors de ce dossier.
 
-## Ce qu'il contient (1.0.0)
+## Ce qu'il contient (1.1.0)
 
 | Dossier | Rôle |
 |---|---|
@@ -35,7 +35,7 @@ moment de construire, dans un dossier `moteur/` (ignoré par git) :
 - `moteur.txt`, à la racine du site, fige la version :
   ```
   depot   = Leonessa2/charpente
-  version = 1.0.0
+  version = 1.1.0
   commit  = <les 40 caractères du commit de cette version>
   ```
 - `outils/prendre_moteur.sh` (dans le site) télécharge ce commit précis,
@@ -63,7 +63,7 @@ ce dépôt ne contient aucun nom de site, pas même dans une liste.
 - `sites/<site>/manifest.yml`, avec le bloc :
   ```yaml
   moteur:
-    version: "1.0.0"          # = moteur/VERSION
+    version: "1.1.0"          # = moteur/VERSION
     dictionnaires: <dossier>  # où sont les libellés du site (<langue>.json)
   ```
 - dans son dossier de libellés, pour chaque langue d'interface : **les
