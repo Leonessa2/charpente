@@ -22,7 +22,7 @@ const _peau = blogSkin();
 
 import { render } from 'astro:content';
 import Base from '#site/gabarit';
-import { translationPaths, tagsFor } from '../../lib/blog.mjs';
+import { translationPaths, tagsFor, nomEtiquette, articlesLies } from '../../lib/blog.mjs';
 // Ce que le SITE prête au moteur (contrat : moteur/LISEZMOI.md).
 import * as site from '#site/extensions';
 import { manifest, siteUrl } from '../../lib/manifest.mjs';
@@ -64,6 +64,9 @@ const articleLd = {
 };
 const ld = [articleLd, breadcrumbLd(crumbs.map((c) => ({ name: c.name, url: c.url ? root + c.url : `${root}${localize(lang, path)}` })))];
 const tagsAvecPage = new Set((await tagsFor(lang)).map((x) => x.tag));
+// 1.2.0 : « À lire ensuite » — 3 articles liés (lib/blog.mjs, articlesLies).
+// Avant, un article n'était relié aux autres que par l'index du blog.
+const lies = await articlesLies(lang, post, 3);
 ---
 {_peau === "vitrine" ? <BlogPostVitrine {...Astro.props} /> : (
 <Fragment>
@@ -78,7 +81,7 @@ const tagsAvecPage = new Set((await tagsFor(lang)).map((x) => x.tag));
       {post.data.updated && ` · ${t(lang, 'blog.updated')} ${new Date(post.data.updated).toLocaleDateString(df)}`}
     </p>
     {post.data.tags.length > 0 && (
-      <p>{post.data.tags.map((tg) => (tagsAvecPage.has(tg) ? <a class="tag" href={localize(lang, `/blog/tag/${tg}/`)}>{tg}</a> : <span class="tag">{tg}</span>))}</p>
+      <p>{post.data.tags.map((tg) => (tagsAvecPage.has(tg) ? <a class="tag" href={localize(lang, `/blog/tag/${tg}/`)}>{nomEtiquette(lang, tg)}</a> : <span class="tag">{nomEtiquette(lang, tg)}</span>))}</p>
     )}
     <div class="prose">{Content ? <Content /> : <Fragment set:html={post.html} />}</div>
   </article>
@@ -105,6 +108,20 @@ const tagsAvecPage = new Set((await tagsFor(lang)).map((x) => x.tag));
                 ⇒ la règle du thème vise `.item .s[data-serie]`, jamais `.s`. */}
             <div class="n" title={i.name}>{i.name}</div><div
               class="s" data-serie title={i.series}>{i.series}</div>
+          </a>
+        ))}
+      </div>
+    </>
+  )}
+
+  {lies.length > 0 && (
+    <>
+      <h2>{t(lang, 'blog.readNext')}</h2>
+      <div class="grid">
+        {lies.map((p) => (
+          <a class="item" href={localize(lang, `/blog/${p.slug}/`)}>
+            <div class="n">{p.data.title}</div>
+            <div class="s">{new Date(p.data.date).toLocaleDateString(df)}</div>
           </a>
         ))}
       </div>

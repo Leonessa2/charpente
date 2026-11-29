@@ -29,7 +29,7 @@
 //    graphique de l'article ne se porte pas : il s'écrit dans le texte.
 import { render } from 'astro:content';
 import Base from '#site/gabarit';
-import { translationPaths, tagsFor, postsFor, dureeLecture } from '../../lib/blog.mjs';
+import { translationPaths, tagsFor, dureeLecture, articlesLies, nomEtiquette } from '../../lib/blog.mjs';
 // Ce que le SITE prête au moteur (contrat : moteur/LISEZMOI.md).
 import * as site from '#site/extensions';
 import { manifest, siteUrl } from '../../lib/manifest.mjs';
@@ -54,14 +54,9 @@ const cited = typeof site.fichesCitees === 'function'
 // récents. ⛔ Jamais un tirage au hasard : deux visites de la même page
 // donneraient deux listes, et un lien qui bouge sans raison se lit comme une
 // panne. L'ordre vient de la donnée, il est donc stable.
-const tousLesPosts = await postsFor(lang);
-const mesTags = new Set(post.data.tags || []);
-const suite = tousLesPosts
-  .filter((p) => p.slug !== post.slug)
-  .map((p) => ({ p, n: (p.data.tags || []).filter((x) => mesTags.has(x)).length }))
-  .sort((a, b) => (b.n - a.n) || (new Date(b.p.data.date) - new Date(a.p.data.date)))
-  .slice(0, 3)
-  .map((x) => x.p);
+// 1.2.0 : la règle vit dans lib/blog.mjs (articlesLies), lue aussi par
+// BlogPost.astro. Elle n'a pas changé.
+const suite = await articlesLies(lang, post, 3);
 
 const minutes = dureeLecture(post);
 // ⭐ `avec-aside` pose DEUX colonnes. Si les deux panneaux sont vides — article
@@ -70,7 +65,7 @@ const minutes = dureeLecture(post);
 // absent se lit comme une panne, pas comme de la sobriete. Sans aside, on rend
 // l'article en pleine largeur, ce qui est le bon dessin pour ce cas.
 const aAside = cited.length > 0 || suite.length > 0;
-const categorie = (post.data.tags && post.data.tags[0]) || '';
+const categorie = (post.data.tags && post.data.tags[0]) ? nomEtiquette(lang, post.data.tags[0]) : '';
 
 const crumbs = [
   { name: t(lang, 'home.crumb'), url: localize(lang, '/') },
@@ -112,8 +107,8 @@ const tagsAvecPage = new Set((await tagsFor(lang)).map((x) => x.tag));
       {post.data.tags.length > 0 && (
         <p class="filtres" style="margin-top:var(--s6)">
           {post.data.tags.map((tg) => (tagsAvecPage.has(tg)
-            ? <a class="puce" href={localize(lang, `/blog/tag/${tg}/`)}>{tg}</a>
-            : <span class="puce">{tg}</span>))}
+            ? <a class="puce" href={localize(lang, `/blog/tag/${tg}/`)}>{nomEtiquette(lang, tg)}</a>
+            : <span class="puce">{nomEtiquette(lang, tg)}</span>))}
         </p>
       )}
     </article>

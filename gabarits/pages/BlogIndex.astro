@@ -21,7 +21,7 @@ import { blogSkin } from '../../lib/blog.mjs';
 const _peau = blogSkin();
 
 import Base from '#site/gabarit';
-import { postsFor, tagsFor, blogMeta, languesBlog } from '../../lib/blog.mjs';
+import { postsFor, tagsFor, blogMeta, languesBlog, nomEtiquette } from '../../lib/blog.mjs';
 import { t, localize, dateLocale } from '../../lib/i18n.mjs';
 const { lang, updatedAt } = Astro.props;
 const posts = await postsFor(lang);
@@ -39,7 +39,7 @@ const languesArticles = await languesBlog();
       crumbs={[{ name: t(lang, 'home.crumb'), url: localize(lang, '/') }, { name: meta.title }]}>
   <h1>{meta.title}</h1>
   {tags.length > 0 && (
-    <p>{tags.map((x) => (<a class="tag" href={localize(lang, `/blog/tag/${x.tag}/`)}>{x.tag} ({x.n})</a>))}</p>
+    <p>{tags.map((x) => (<a class="tag" href={localize(lang, `/blog/tag/${x.tag}/`)}>{nomEtiquette(lang, x.tag)} ({x.n})</a>))}</p>
   )}
   {posts.length === 0 && <p class="lead">{t(lang, 'blog.empty')}</p>}
   {/* ⭐ `cartes` : la MÊME classe que le bloc « articles » de l'accueil. Cette

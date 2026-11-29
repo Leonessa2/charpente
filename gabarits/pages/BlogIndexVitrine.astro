@@ -38,7 +38,7 @@
 //   sans JS ne filtre rien ; un lien, si. Et le seuil `SEUIL_INDEX_TAG` du
 //   moteur continue de décider lesquels ont une page.
 import Base from '#site/gabarit';
-import { postsFor, tagsFor, blogMeta, languesBlog, dureeLecture } from '../../lib/blog.mjs';
+import { postsFor, tagsFor, blogMeta, languesBlog, dureeLecture, nomEtiquette } from '../../lib/blog.mjs';
 import { t, localize, dateLocale } from '../../lib/i18n.mjs';
 
 const { lang, updatedAt } = Astro.props;
@@ -62,7 +62,7 @@ const suite = enVitrine ? posts.slice(1) : posts;
 
 // La catégorie affichée = le premier tag. Le moteur n'a pas de champ
 // « catégorie » ; on ne lui en invente pas un, on nomme ce qu'il a.
-const categorie = (p) => (p.data.tags && p.data.tags[0]) || '';
+const categorie = (p) => (p.data.tags && p.data.tags[0]) ? nomEtiquette(lang, p.data.tags[0]) : '';
 const minutes = (p) => dureeLecture(p);
 
 // Les gabarits de grille de la maquette : des tailles INÉGALES créent une
@@ -107,7 +107,7 @@ const VARIANTE = [' boite--os', '', ' boite--sect', '', ''];
         vraiment deux groupes. */}
   <div class="filtres">
     {tags.map((x) => (
-      <a class="puce" href={localize(lang, `/blog/tag/${x.tag}/`)}>{x.tag} ({x.n})</a>
+      <a class="puce" href={localize(lang, `/blog/tag/${x.tag}/`)}>{nomEtiquette(lang, x.tag)} ({x.n})</a>
     ))}
     {tags.length > 0 && <span class="sep-v"></span>}
     <a class="puce" href={localize(lang, '/rss.xml')}>RSS</a>

@@ -1,6 +1,6 @@
 # Moteur commun des sites statiques
 
-Version : voir `VERSION` (1.1.0). Historique : `CHANGEMENTS.md`.
+Version : voir `VERSION` (1.2.0). Historique : `CHANGEMENTS.md`.
 Dépôt : `Leonessa2/charpente` (public). Il est pris par chaque site à une
 version **figée par son commit** (voir « Comment un site prend le moteur »).
 Règles : `RESEAU.md`, section « Le moteur commun des sites ».
@@ -12,7 +12,7 @@ fait échouer la construction si un nom, un domaine, un Sheet ou une couleur
 de n'importe quel site apparaît ici, ou si le moteur importe un fichier
 hors de ce dossier.
 
-## Ce qu'il contient (1.1.0)
+## Ce qu'il contient (1.2.0)
 
 | Dossier | Rôle |
 |---|---|
@@ -35,7 +35,7 @@ moment de construire, dans un dossier `moteur/` (ignoré par git) :
 - `moteur.txt`, à la racine du site, fige la version :
   ```
   depot   = Leonessa2/charpente
-  version = 1.1.0
+  version = 1.2.0
   commit  = <les 40 caractères du commit de cette version>
   ```
 - `outils/prendre_moteur.sh` (dans le site) télécharge ce commit précis,
@@ -91,6 +91,7 @@ autre chemin.
 | | `rechercheActive()` : la recherche du site est-elle réelle ? | pas de recherche déclarée à Google |
 | | `publiePrix()` : le site publie-t-il des prix ? | « non » |
 | | `fichesCitees(identifiants)` : les fiches citées par un article (`items`), `[{ path, name, series }]` | aucun panneau « objets cités » |
+| | `nomEtiquette(thème, langue)` : le nom affiché d'un thème du blog (l'adresse ne change pas) | le mot-clé brut |
 | | `illustrationEtat(usage)` : l'image des pages 404 et 500, `{ src, width, height, cle }` | pages d'erreur sans image |
 | | `dateDesDonnees()` : date du jeu de données, repli des dates du plan du site | date de la construction |
 | | `adressesDuPlan(langues, langue)` : les adresses propres au site, `[{ p, langs }]`, ajoutées au plan du site après les sections | le plan ne contient que le commun |

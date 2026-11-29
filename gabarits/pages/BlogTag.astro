@@ -1,6 +1,6 @@
 ---
 import Base from '#site/gabarit';
-import { postsByTag, SEUIL_INDEX_TAG } from '../../lib/blog.mjs';
+import { postsByTag, SEUIL_INDEX_TAG, nomEtiquette } from '../../lib/blog.mjs';
 import { t, localize, dateLocale } from '../../lib/i18n.mjs';
 const { lang, tag, updatedAt } = Astro.props;
 const posts = await postsByTag(lang, tag);
@@ -13,10 +13,14 @@ const df = dateLocale[lang] || 'en-GB';
 // sitemap lit LE MEME. Avant le 29/07/2026 il valait 4 de ce cote et rien du
 // cote sitemap, d'ou 10 pages en noindex qui etaient quand meme annoncees.
 const maigre = posts.length < SEUIL_INDEX_TAG;
+// 1.2.0 : nom traduit du thème (fourni par le site) ; « : » précédé d'une
+// espace en français seulement.
+const nom = nomEtiquette(lang, tag);
+const deuxPoints = lang === 'fr' ? ' : ' : ': ';
 ---
-<Base sect="blog" lang={lang} path={`/blog/tag/${tag}/`} title={`${t(lang, 'blog.tag')} : ${tag}`} description={t(lang, 'desc.blogTag', { name: tag })} updatedAt={updatedAt} noindex={maigre}
-      crumbs={[{ name: t(lang, 'home.crumb'), url: localize(lang, '/') }, { name: t(lang, 'blog.title'), url: localize(lang, '/blog/') }, { name: tag }]}>
-  <h1>{t(lang, 'blog.tag')} : {tag}</h1>
+<Base sect="blog" lang={lang} path={`/blog/tag/${tag}/`} title={`${t(lang, 'blog.tag')}${deuxPoints}${nom}`} description={t(lang, 'desc.blogTag', { name: nom })} updatedAt={updatedAt} noindex={maigre}
+      crumbs={[{ name: t(lang, 'home.crumb'), url: localize(lang, '/') }, { name: t(lang, 'blog.title'), url: localize(lang, '/blog/') }, { name: nom }]}>
+  <h1>{t(lang, 'blog.tag')}{deuxPoints}{nom}</h1>
   <div class="grid">
     {posts.map((p) => (
       <a class="item" href={localize(lang, `/blog/${p.slug}/`)}>

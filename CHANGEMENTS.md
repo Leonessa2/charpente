@@ -1,5 +1,25 @@
 # Changements du moteur
 
+## 1.2.0 — 29/11/2026
+
+- **Noms traduits des thèmes du blog.** Nouvelle fonction facultative du
+  site, `nomEtiquette(thème, langue)` (`#site/extensions`) : le nom affiché
+  d'un thème dans une langue. Lue par `lib/blog.mjs` (`nomEtiquette`) et
+  utilisée partout où un thème s'affiche : page du thème (titre, H1,
+  description, fil d'Ariane), puces de l'index du blog et des articles, peau
+  vitrine comprise. **L'adresse `/blog/tag/<thème>/` ne change pas.** Sans
+  cette fonction (ou sans réponse) : le mot-clé brut, comme en 1.1.0.
+- **Deux-points des pages de thème** : « Thème : X » en français, « Topic: X »
+  dans les autres langues (avant : espace avant « : » partout).
+- **Bloc « À lire ensuite » en bas des articles** (peau sobre) : 3 articles de
+  la même langue, ceux qui partagent le plus de thèmes d'abord, puis les plus
+  récents ; jamais de hasard. Libellé `blog.readNext`, déjà présent dans les
+  5 langues. La règle vit dans `lib/blog.mjs` (`articlesLies`) ; la peau
+  vitrine, qui l'avait en local, la lit désormais là (résultat identique).
+- Un site qui avait sa propre page de thème (rustine) peut la retirer et
+  fournir `nomEtiquette`.
+- Serveur & domaines : rien (`envoi/` inchangé).
+
 ## 1.1.0 — 28/11/2026
 
 - **Correctif : marques i18n affichées à l'écran.** `gabarits/Page.astro`
