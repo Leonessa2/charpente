@@ -92,6 +92,7 @@ autre chemin.
 | | `publiePrix()` : le site publie-t-il des prix ? | « non » |
 | | `fichesCitees(identifiants)` : les fiches citées par un article (`items`), `[{ path, name, series }]` | aucun panneau « objets cités » |
 | | `nomEtiquette(thème, langue)` : le nom affiché d'un thème du blog (l'adresse ne change pas) | le mot-clé brut |
+| | `entreesMenu(langue)` (1.3.0, peut être asynchrone) : entrées de menu propres au site, `[{ path, title }]`, ajoutées après les sections éditoriales et avant les articles | le menu ne contient que le commun |
 | | `illustrationEtat(usage)` : l'image des pages 404 et 500, `{ src, width, height, cle }` | pages d'erreur sans image |
 | | `dateDesDonnees()` : date du jeu de données, repli des dates du plan du site | date de la construction |
 | | `adressesDuPlan(langues, langue)` : les adresses propres au site, `[{ p, langs }]`, ajoutées au plan du site après les sections | le plan ne contient que le commun |

@@ -8,7 +8,7 @@ import { activeSections, sectionMeta, languesDuSite, DESC_MAX } from '../lib/edi
 import { blogEnabled, blogMeta, languesBlog } from '../lib/blog.mjs';
 import { feuilleTheme, cleBascule } from '../lib/feuille_theme.mjs';
 // Ce que le SITE prête au gabarit (contrat : moteur/LISEZMOI.md) :
-//   « #site/extensions » : rechercheActive, publiePrix (facultatifs) ;
+//   « #site/extensions » : rechercheActive, publiePrix, entreesMenu (facultatifs) ;
 //   « #site/socle »      : socleJs (obligatoire : le JavaScript commun des pages).
 import * as site from '#site/extensions';
 import { socleJs } from '#site/socle';
@@ -95,8 +95,27 @@ const blogDansCetteLangue = blogEnabled() && (await languesBlog()).includes(lang
 //    le site à cinq langues n'en a pas, sa branche wiki est donc intacte.
 const sectionsWiki = (m.editorial && Array.isArray(m.editorial.pages) && m.editorial.pages.length)
   ? activeSections(lang) : [];
+// ⭐ 1.3.0 (01/12/2026) — ENTRÉES DE MENU PRÊTÉES PAR LE SITE. Fonction
+//    facultative `entreesMenu(langue)` de « #site/extensions » (synchrone ou
+//    asynchrone) : une liste `{ path, title }` ajoutée APRÈS les sections
+//    éditoriales et AVANT les articles, dans le menu, le tiroir et la barre du
+//    bas. Une entrée sans `path` ou sans `title` est écartée ; une fonction qui
+//    échoue = aucune entrée (jamais d'échec de construction). Le site décide
+//    lui-même dans quelles langues l'entrée existe (il ne la rend pas sinon).
+//    Sans cette fonction : le menu de 1.2.0, à l'identique.
+let entreesSite = [];
+if (typeof site.entreesMenu === 'function') {
+  try {
+    entreesSite = ((await site.entreesMenu(lang)) || [])
+      .filter((e) => e && typeof e.path === 'string' && e.path && e.title)
+      .map((e) => ({ section: e.cle || 'site', path: e.path, title: e.title }));
+  } catch (e) {
+    console.warn(`[nav] entreesMenu(${lang}) a échoué : ${e.message} — menu sans entrée du site`);
+    entreesSite = [];
+  }
+}
 const wikiNav = sectionsWiki.length
-  ? sectionsWiki.map((sx) => sectionMeta(sx, lang)).concat(
+  ? sectionsWiki.map((sx) => sectionMeta(sx, lang)).concat(entreesSite).concat(
       blogDansCetteLangue
         ? [{ section: 'blog', path: '/blog/',
              title: blogMeta(lang, { title: t(lang, 'blog.title') }).title }]

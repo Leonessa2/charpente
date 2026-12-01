@@ -1,5 +1,21 @@
 # Changements du moteur
 
+## 1.3.0 — 01/12/2026
+
+- **Entrées de menu prêtées par le site.** Nouvelle fonction facultative du
+  site, `entreesMenu(langue)` (`#site/extensions`, synchrone ou asynchrone) :
+  une liste `{ path, title }` (et `cle` facultative). Ces entrées s'ajoutent
+  au menu des sites à sections éditoriales, **après les sections et avant les
+  articles** : en-tête, tiroir et barre du bas (`gabarits/Page.astro`).
+- Entrée sans `path` ou sans `title` : écartée. Fonction qui échoue : aucune
+  entrée, un avertissement `[nav]` dans le journal, **jamais d'échec de
+  construction**. Le site ne rend une entrée que dans les langues où la page
+  existe.
+- **Sans cette fonction : menu identique à 1.2.0** (un site peut rester
+  sur sa version). Les sites sans sections éditoriales (menu du manifeste)
+  ne sont pas concernés.
+- Serveur & domaines : rien (`envoi/` inchangé).
+
 ## 1.2.0 — 29/11/2026
 
 - **Noms traduits des thèmes du blog.** Nouvelle fonction facultative du
