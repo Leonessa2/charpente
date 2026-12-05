@@ -87,7 +87,8 @@ const ld = [articleLd, breadcrumbLd(crumbs.map((c) => ({ name: c.name, url: c.ur
 const tagsAvecPage = new Set((await tagsFor(lang)).map((x) => x.tag));
 ---
 <Base sect="blog" lang={lang} path={path} altPaths={alt} title={post.data.title} description={post.data.description}
-      crumbs={crumbs} ld={ld} updatedAt={updatedAt} image={carteArticle(lang, post.slug)}>
+      crumbs={crumbs} ld={ld} updatedAt={updatedAt} image={carteArticle(lang, post.slug)}
+      ogType="article" articlePublie={new Date(post.data.date).toISOString()}>
   <div class={aAside ? "avec-aside" : ""}>
     <article class="post">
       <p class="etiq etiq--bleu">

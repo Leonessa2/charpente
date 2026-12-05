@@ -318,7 +318,7 @@ dit(pollution.length === 0, 'le vocabulaire ne contient aucun nom de fichier',
 //    c'est la qu'une nouvelle cle nait ; la page servie herite.
 {
   const { readFileSync: lire } = await import('node:fs');
-  const RACINE = new URL('../..', import.meta.url).pathname;
+  const RACINE = fileURLToPath(new URL('../..', import.meta.url));
   // 🔴 PAS DE \b ICI, ET C'EST MESURÉ : le \b de JavaScript ne connaît que
   //    [A-Za-z0-9_] — dans « êtes » ou « complètes », l'accent ouvre une
   //    frontière et « tes » matchait DEDANS. Trois faux rouges à la première

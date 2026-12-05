@@ -100,8 +100,9 @@ console.log('\nle moteur est-il neutre ?');
 console.log('\n0. le banc regarde-t-il vraiment quelque chose ?');
 dit(fichiers.length >= 10, `${fichiers.length} fichiers dans moteur/`);
 dit(sites.length >= 1, `${sites.length} site(s) lus dans sites/ (${sites.join(', ')})`);
-dit(nReseau >= 10, `${nReseau} lignes lues dans sites/reseau.txt`);
-dit(nCouleurs >= 5, `${nCouleurs} couleurs de sites à refuser`);
+// 1.4.0 : un site seul (dépôt indépendant) n'a qu'une ligne : la sienne.
+dit(nReseau >= 1, `${nReseau} ligne(s) lue(s) dans sites/reseau.txt`);
+dit(nCouleurs >= 1, `${nCouleurs} couleur(s) de site(s) à refuser`);
 
 // ── 1. aucune valeur propre à un site ──────────────────────────────────────
 console.log('\n1. aucun nom, domaine, Sheet ou couleur de site dans moteur/');

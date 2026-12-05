@@ -63,6 +63,7 @@
 
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 // ⚠️ ON NE PEUT PAS IMPORTER `feuille_theme.mjs` : il assemble la feuille avec
 // `import.meta.glob('?raw')`, une primitive de Vite qui n'existe pas sous Node
@@ -73,7 +74,7 @@ import { join } from 'node:path';
 // du socle servi, et un banc qui juge une feuille qui n'est pas la vraie ne
 // juge rien. *Un texte ne s'importe pas, il se recopie — sauf quand on peut
 // aller le chercher.*
-const R = new URL('../..', import.meta.url).pathname;
+const R = fileURLToPath(new URL('../..', import.meta.url));
 const DOSSIER = join(R, 'themes');
 const THEMES = readdirSync(DOSSIER).sort();
 const SRC_FEUILLE = readFileSync(join(R, 'moteur/lib/feuille_theme.mjs'), 'utf8');

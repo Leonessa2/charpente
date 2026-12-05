@@ -38,7 +38,7 @@
 
 import { readFileSync, writeFileSync, readdirSync, statSync, mkdirSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const ROOT = process.env.PROJECT_ROOT || process.cwd();
 // ⛔ Aucun site par défaut (le moteur ne connaît aucun site par son nom).
@@ -119,7 +119,7 @@ import { estUneCle } from '../lib/cle_i18n.mjs';
 let DICT_REF = null;
 try {
   // ⭐ moteur 0.6.0 : `dict()` réunit les libellés du moteur et ceux du site.
-  const { locales: loc0, dossierDictionnaires: dd0, dict: dict0 } = await import(join(ROOT, 'moteur', 'lib', 'i18n.mjs'));
+  const { locales: loc0, dossierDictionnaires: dd0, dict: dict0 } = await import(pathToFileURL(join(ROOT, 'moteur', 'lib', 'i18n.mjs')).href);
   readFileSync(join(dd0(), `${loc0().def}.json`), 'utf8');   // ⛔ un dictionnaire du site illisible doit se voir
   DICT_REF = dict0(loc0().def);
 } catch (e) {
@@ -441,7 +441,7 @@ for (const f of html) {
 // 442 clés quand 60 sont échangeables ferait payer sept fois le poids utile —
 // et ferait croire, à qui lit le fichier, que tout est échangé.
 const ICI = dirname(fileURLToPath(import.meta.url));
-const { languesInterface, locales, dict, dossierDictionnaires } = await import(join(ICI, '..', 'lib', 'i18n.mjs'));
+const { languesInterface, locales, dict, dossierDictionnaires } = await import(pathToFileURL(join(ICI, '..', 'lib', 'i18n.mjs')).href);
 const { def } = locales();
 const dossier = join(RACINE, 'i18n');
 mkdirSync(dossier, { recursive: true });

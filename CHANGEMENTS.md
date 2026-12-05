@@ -1,5 +1,43 @@
 # Changements du moteur
 
+## 1.4.0 — 05/12/2026
+
+Remarques d'un site qui utilise le moteur sans le modifier.
+
+- **Rien de notre cuisine en ligne.** Nouveau `lib/epure.mjs` : retire
+  commentaires et blancs (seulement eux : aucun nom renommé, aucune règle
+  fusionnée) de tout ce qui est servi. La feuille du thème et le script commun
+  sont épurés à la fabrication (`feuille_theme.mjs`, `socle_js.mjs`), et leur
+  empreinte est celle du texte servi. L'intégration `epuration()` épure, à la
+  fin de la construction, les autres `.js` et `.css` du dossier construit et
+  les `<script>` écrits dans les pages (pas les données JSON). Un texte
+  illisible reste tel quel, avec un avertissement : jamais d'échec de
+  construction. **Le site ajoute `epuration()` à ses intégrations**, avant
+  son jalon de fin s'il en a un. Dépendance : `esbuild` (déjà présent avec
+  Astro).
+- **Nouveau banc `epure`** (après construction) : aucun commentaire dans les
+  scripts et feuilles servis ; aucun mot interne (propriétaire, compte, mots
+  de l'organisation) ni nom d'un autre site de `sites/reseau.txt` dans le code
+  servi ; aucun commentaire HTML. Un mot interne dans le TEXTE d'une page
+  (contenu éditorial) est signalé sans échec.
+- **Logo texte de l'en-tête** : `identity.monogramme` du manifeste, sinon les
+  initiales de la marque (deux lettres étaient écrites en dur).
+- **Mentions légales et contact** : le moteur ne nomme plus aucune société.
+  Le site dit de qui il est indépendant par `legal_info.non_affilie` (un texte,
+  ou un texte par langue, ponctuation d'attache comprise, ex. « , non affilié
+  à X ») ; absent : rien. Phrase « aucune marque… de tiers » générique.
+- **`og:type`** : « article » sur les articles (avec `article:published_time`),
+  « website » ailleurs. Nouvelles propriétés de page `ogType` et
+  `articlePublie`.
+- **Résultats de la recherche** : leur style s'applique enfin (`<style
+  is:global>` ; les liens sont créés par le script, hors portée du gabarit).
+- **Banc `moteur-neutre`** : un site seul (dépôt indépendant) peut n'avoir
+  qu'une ligne dans `sites/reseau.txt` et une seule couleur.
+- **Windows** : les bancs et outils importent par adresse `file://` et lisent
+  les chemins avec `fileURLToPath` (un chemin « D:\… » faisait planter
+  `libelles`, `cles`, `opacite`, `tiroir` et `marquer_i18n`).
+- Serveur & domaines : rien (`envoi/` inchangé).
+
 ## 1.3.0 — 01/12/2026
 
 - **Entrées de menu prêtées par le site.** Nouvelle fonction facultative du

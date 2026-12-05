@@ -73,7 +73,8 @@ const lies = await articlesLies(lang, post, 3);
 {/* La carte sert d'og:image, PAS d'illustration en tete d'article : a
     l'interieur elle ne ferait que repeter le <h1> juste au-dessus, et une
     image qui redit le texte qu'elle surmonte est du remplissage. */}
-<Base lang={lang} path={path} altPaths={alt} title={post.data.title} description={post.data.description} crumbs={crumbs} ld={ld} updatedAt={updatedAt} image={carteArticle(lang, post.slug)}>
+<Base lang={lang} path={path} altPaths={alt} title={post.data.title} description={post.data.description} crumbs={crumbs} ld={ld} updatedAt={updatedAt} image={carteArticle(lang, post.slug)}
+      ogType="article" articlePublie={new Date(post.data.date).toISOString()}>
   <article class="post">
     <h1>{post.data.title}</h1>
     <p class="muted" style="margin:0 0 6px">

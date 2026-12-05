@@ -12,14 +12,14 @@ fait échouer la construction si un nom, un domaine, un Sheet ou une couleur
 de n'importe quel site apparaît ici, ou si le moteur importe un fichier
 hors de ce dossier.
 
-## Ce qu'il contient (1.2.0)
+## Ce qu'il contient (1.4.0)
 
 | Dossier | Rôle |
 |---|---|
 | `editorial/` | lire le Google Sheet éditorial d'un site (`lire_sheet.py`, en lecture seule) et son banc hors réseau |
 | `donnees/` | télécharger les fichiers du scrapeur ; garder la dernière bonne copie, avec sa vraie date |
 | `gabarits/` | `Page.astro` : le gabarit de toutes les pages (en-tête, menu, langues, jour/nuit, pied de page, référencement), avec deux emplacements pour le site ; `pages/` : les pages communes — articles, liste d'articles, étiquettes, pages légales, 404 et 500 |
-| `lib/` | réglages du site, langues et libellés, contenu éditorial, blog, référencement et données structurées, plan du site, flux RSS, robots.txt, textes légaux, aperçus de partage, protection anti-robots, feuille de thème, assemblage du JavaScript commun |
+| `lib/` | épuration de ce qui est servi (`epure.mjs`, 1.4.0), réglages du site, langues et libellés, contenu éditorial, blog, référencement et données structurées, plan du site, flux RSS, robots.txt, textes légaux, aperçus de partage, protection anti-robots, feuille de thème, assemblage du JavaScript commun |
 | `i18n/` | les libellés d'interface que le moteur demande et sait écrire (`<langue>.json`, 5 langues), et `a-fournir.txt` : ceux qu'il demande mais que chaque site écrit |
 | `socle/` | le JavaScript commun des pages : contact, menu, libellés, choix et suggestion de langue |
 | `legal/` | textes légaux en 5 langues, avec les réglages du site à la place des noms |
@@ -35,7 +35,7 @@ moment de construire, dans un dossier `moteur/` (ignoré par git) :
 - `moteur.txt`, à la racine du site, fige la version :
   ```
   depot   = Leonessa2/charpente
-  version = 1.2.0
+  version = 1.4.0
   commit  = <les 40 caractères du commit de cette version>
   ```
 - `outils/prendre_moteur.sh` (dans le site) télécharge ce commit précis,
@@ -77,7 +77,11 @@ ce dépôt ne contient aucun nom de site, pas même dans une liste.
 - `sites/<site>/donnees.txt` : la liste des fichiers du scrapeur qu'il lit
   (si le site lit des données).
 - `sites/reseau.txt` : les noms et domaines de tout le réseau (pour
-  `moteur-neutre`).
+  `moteur-neutre` et `epure`) ; un site seul n'y met que lui-même (1.4.0).
+- (1.4.0) dans `astro.config`, l'intégration `epuration()` de
+  `moteur/lib/epure.mjs`, et le banc `bancs/epure.mjs` après la construction.
+- (1.4.0, facultatif) `legal_info.non_affilie` (texte, ou texte par langue,
+  ponctuation d'attache comprise) et `identity.monogramme`.
 
 ## Ce que le site prête au moteur (points d'entrée)
 

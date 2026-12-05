@@ -25,6 +25,7 @@
 // Usage : SITE=<site> node moteur/bancs/libelles.mjs
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, relative } from 'node:path';
+import { pathToFileURL } from 'node:url';
 
 const RACINE = process.env.PROJECT_ROOT || process.cwd();
 const MOTEUR = join(RACINE, 'moteur');
@@ -93,7 +94,8 @@ let erreurSite = '';
 if (!SITE) erreurSite = 'variable SITE absente';
 else {
   try {
-    const I18N = await import(join(MOTEUR, 'lib', 'i18n.mjs'));
+    // 1.4.0 : une adresse file:// (un chemin « D:\… » n'est pas importable sous Windows).
+    const I18N = await import(pathToFileURL(join(MOTEUR, 'lib', 'i18n.mjs')).href);
     dossierSite = I18N.dossierDictionnaires();
     languesSite = I18N.languesInterface();
   } catch (e) { erreurSite = e.message; }

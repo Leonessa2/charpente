@@ -64,8 +64,9 @@
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { monterDOM } from './_dom_banc.mjs';
+import { fileURLToPath } from 'node:url';
 
-const R = new URL('../..', import.meta.url).pathname;
+const R = fileURLToPath(new URL('../..', import.meta.url));
 const DOSSIER = join(R, 'themes');
 
 let echecs = 0, indecidables = 0;
